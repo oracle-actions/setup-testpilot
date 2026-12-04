@@ -65,6 +65,7 @@ public class TestPilotException extends RuntimeException {
 	public static final int INIT_SQL_SCRIPT_PATH_IO_ERROR = 53;
 	public static final int INIT_SQL_SCRIPT_PATH_TOO_BIG = 54;
 	public static final int UNAUTHORIZED_SQL_STATEMENT_IN_INIT_SQL_SCRIPT = 55;
+	public static final int INIT_SQL_SCRIPT_PATH_NOT_A_FILE = 56;
 
 	private final int errorCode;
 
