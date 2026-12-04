@@ -307,6 +307,11 @@ public class Session {
 						if(!Files.exists(Path.of(initSQLScriptPath), LinkOption.NOFOLLOW_LINKS)) {
 							throw new TestPilotException(INIT_SQL_SCRIPT_PATH_NOT_FOUND, new IllegalArgumentException("Initialization SQL script \""+initSQLScriptPath+"\" not found!"));
 						}
+
+						// check if file is a folder
+						if(Files.isDirectory(Path.of(initSQLScriptPath), LinkOption.NOFOLLOW_LINKS)) {
+							throw new TestPilotException(INIT_SQL_SCRIPT_PATH_NOT_A_FILE, new IllegalArgumentException("Initialization SQL script \""+initSQLScriptPath+"\" must be a file!"));
+						}
 					}
 					else {
 						throw new TestPilotException(INIT_SQL_SCRIPT_PATH_MISSING_PARAMETER, new IllegalArgumentException("Missing value for --init-sql-script-path parameter"));
@@ -737,7 +742,7 @@ public class Session {
 	}
 
 	private String formatInitSQLScript() {
-        if(initSQLScriptPath == null) {
+        if(initSQLScriptPath == null || initSQLScriptPath.isEmpty()) {
 			return "null";
 		}
 
